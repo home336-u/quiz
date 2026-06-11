@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="내 투자 성향 자가진단 — Home336">
+<meta property="og:description" content="7개 질문으로 나에게 맞는 경매 투자 스타일을 찾습니다. 직장인형 · 소액형 · 수익형">
+<meta property="og:image" content="https://home336.github.io/quiz/og-image.png">
+<title>내 투자 성향 자가진단 — Home336</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    background: #f7f7f5;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  header {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #0D1B2A;
+  }
+  .header-tag {
+    font-size: 11px;
+    color: #999;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 16px;
+    margin: 16px 20px;
+    padding: 28px 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  }
+
+  .progress-wrap { margin-bottom: 24px; }
+  .progress-track {
+    height: 3px;
+    background: #ebebeb;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+  .progress-fill {
+    height: 3px;
+    background: #0D1B2A;
+    border-radius: 2px;
+    transition: width 0.35s ease;
+  }
+  .progress-text { font-size: 12px; color: #aaa; }
+
+  .q-num { font-size: 11px; letter-spacing: 0.15em; color: #E63946; margin-bottom: 10px; font-weight: 700; }
+  .q-text { font-size: 18px; font-weight: 700; color: #0D1B2A; line-height: 1.4; margin-bottom: 6px; }
+  .q-hint { font-size: 13px; color: #999; margin-bottom: 22px; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid #ebebeb;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: border-color 0.15s, background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:active { transform: scale(0.99); }
+  .opt.selected { border-color: #0D1B2A; background: #f7f7f5; }
+  .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #bbb;
+    flex-shrink: 0; margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .opt.selected .opt-letter {
+    background: #0D1B2A; color: #fff; border-color: #0D1B2A;
+  }
+  .opt-body { flex: 1; }
+  .opt-main { font-size: 14px; font-weight: 600; color: #1a1a1a; line-height: 1.4; margin-bottom: 2px; }
+  .opt-sub { font-size: 12px; color: #aaa; }
+
+  .nav { display: flex; gap: 10px; margin-top: 24px; }
+  .btn-prev {
+    flex: 1;
+    padding: 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 14px; font-weight: 600; color: #888;
+    cursor: pointer;
+  }
+  .btn-prev:disabled { opacity: 0.35; cursor: default; }
+  .btn-next {
+    flex: 2;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #0D1B2A;
+    font-size: 14px; font-weight: 700; color: #fff;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-next:disabled { background: #ccc; cursor: default; }
+  .btn-next:not(:disabled):active { opacity: 0.85; }
+
+  .result-hidden { display: none; }
+
+  .result-top { margin-bottom: 20px; }
+  .result-eyebrow { font-size: 11px; letter-spacing: 0.15em; color: #E63946; font-weight: 700; margin-bottom: 8px; }
+  .result-type { font-size: 26px; font-weight: 900; color: #0D1B2A; margin-bottom: 4px; }
+  .result-eng { font-size: 13px; color: #aaa; margin-bottom: 20px; }
+
+  .score-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .score-box {
+    flex: 1; padding: 12px 8px; text-align: center;
+    border: 1.5px solid #ebebeb; border-radius: 10px;
+    background: #f7f7f5;
+  }
+  .score-box.top { border-color: #0D1B2A; background: #fff; }
+  .score-name { font-size: 11px; color: #aaa; margin-bottom: 6px; }
+  .score-bar-bg { height: 3px; background: #ebebeb; border-radius: 2px; margin-bottom: 5px; }
+  .score-bar-fill { height: 3px; background: #0D1B2A; border-radius: 2px; }
+  .score-pct { font-size: 14px; font-weight: 700; color: #0D1B2A; }
+
+  .info-block { margin-bottom: 14px; }
+  .info-label {
+    font-size: 10px; letter-spacing: 0.15em; color: #aaa;
+    font-weight: 700; margin-bottom: 8px;
+    padding-bottom: 6px; border-bottom: 1px solid #f0f0f0;
+  }
+  .info-text { font-size: 13px; color: #444; line-height: 1.75; }
+  .info-title { font-size: 14px; font-weight: 700; color: #0D1B2A; margin-bottom: 6px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-size: 11px; padding: 4px 10px;
+    border-radius: 20px; border: 1px solid #ddd;
+    color: #666;
+  }
+
+  .cta-block {
+    background: #0D1B2A; border-radius: 14px;
+    padding: 20px; margin-top: 6px; margin-bottom: 20px;
+  }
+  .cta-label { font-size: 10px; letter-spacing: 0.15em; color: rgba(255,255,255,0.4); font-weight: 700; margin-bottom: 8px; }
+  .cta-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .cta-desc { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 16px; }
+  .cta-btn {
+    display: block; width: 100%;
+    padding: 13px;
+    background: #E63946; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; color: #fff;
+    cursor: pointer; text-align: center;
+    text-decoration: none;
+  }
+  .cta-btn:active { opacity: 0.85; }
+
+  .btn-retake {
+    width: 100%; padding: 13px;
+    border: 1.5px solid #ddd; border-radius: 12px;
+    background: #fff; font-size: 14px; color: #888;
+    cursor: pointer; font-weight: 600;
+  }
+
+  footer {
+    padding: 16px 20px 32px;
+    font-size: 11px; color: #ccc; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">HOME 336</div>
+  <div class="header-tag">투자 성향 자가진단</div>
+</header>
+
+<div class="card" id="quizCard">
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="pFill" style="width:0%"></div></div>
+    <div class="progress-text" id="pText">질문 1 / 7</div>
+  </div>
+  <div id="qArea"></div>
+  <div class="nav">
+    <button class="btn-prev" id="btnPrev" onclick="prev()" disabled>이전</button>
+    <button class="btn-next" id="btnNext" onclick="next()" disabled>다음</button>
+  </div>
+</div>
+
+<div class="card result-hidden" id="resultCard">
+  <div class="result-top">
+    <div class="result-eyebrow">진단 결과 — HOME 336</div>
+    <div class="result-type" id="rType"></div>
+    <div class="result-eng" id="rEng"></div>
+    <div class="score-row" id="rScores"></div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">유형 설명</div>
+    <div class="info-text" id="rDesc"></div>
+    <div class="tags" id="rTags"></div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">추천 전략</div>
+    <div class="info-title" id="rStratTitle"></div>
+    <div class="info-text" id="rStratBody"></div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">주의할 점</div>
+    <div class="info-text" id="rCaution"></div>
+  </div>
+  <div class="cta-block">
+    <div class="cta-label">다음 단계</div>
+    <div class="cta-title">30일 첫 입찰 프로젝트</div>
+    <div class="cta-desc">이 유형에 맞는 실전 커리큘럼으로 30일 만에 첫 입찰까지 경험합니다.</div>
+    <a class="cta-btn" href="https://linktr.ee/home336" target="_blank">수강 신청하기</a>
+  </div>
+  <button class="btn-retake" onclick="retake()">다시 진단하기</button>
+</div>
+
+<footer>© 2026 Home336 · 부동산 경매 교육 커뮤니티</footer>
+
+<script>
+const Qs = [
+  {
+    text: "투자 가능한 종잣돈 규모는?",
+    hint: "대출 없이 순수하게 움직일 수 있는 금액 기준",
+    opts: [
+      { main: "3천만원 미만", sub: "소액으로 시작하고 싶다", s: [0,3,0] },
+      { main: "3천~7천만원", sub: "적당한 규모로 시작", s: [2,2,1] },
+      { main: "7천만원~1억 5천", sub: "어느 정도 준비됐다", s: [3,1,2] },
+      { main: "1억 5천 이상", sub: "본격적으로 시작할 준비", s: [2,0,3] }
+    ]
+  },
+  {
+    text: "경매를 시작하는 가장 큰 이유는?",
+    hint: "",
+    opts: [
+      { main: "월급 외 부수입을 만들고 싶다", sub: "직장 다니면서 병행", s: [3,1,1] },
+      { main: "적은 돈으로 부동산에 발 들이고 싶다", sub: "일단 경험이 목적", s: [1,3,0] },
+      { main: "매달 월세 수익을 만들고 싶다", sub: "현금흐름이 목표", s: [0,1,3] },
+      { main: "시세차익으로 자산을 불리고 싶다", sub: "매도 차익이 목표", s: [2,0,2] }
+    ]
+  },
+  {
+    text: "경매 공부에 쓸 수 있는 현실적인 시간은?",
+    hint: "일주일 기준",
+    opts: [
+      { main: "주 3시간 이하", sub: "바빠서 짬짬이만 가능", s: [3,0,0] },
+      { main: "주 3~7시간", sub: "퇴근 후 조금씩", s: [2,2,1] },
+      { main: "주 7~15시간", sub: "꽤 집중할 수 있다", s: [1,2,2] },
+      { main: "주 15시간 이상", sub: "거의 풀타임 수준", s: [0,1,3] }
+    ]
+  },
+  {
+    text: "낙찰 후 임차인 명도에 대해 어떻게 생각하나?",
+    hint: "이사 협의 과정",
+    opts: [
+      { main: "최대한 피하고 싶다", sub: "사람 상대가 불편하다", s: [0,3,0] },
+      { main: "협상은 할 수 있지만 법적 분쟁은 피하고 싶다", sub: "", s: [2,1,1] },
+      { main: "불편하지만 배우면 할 수 있을 것 같다", sub: "", s: [2,1,2] },
+      { main: "크게 걱정 안 한다", sub: "절차대로 하면 된다", s: [1,0,3] }
+    ]
+  },
+  {
+    text: "처음 투자할 물건 유형으로 선호하는 것은?",
+    hint: "",
+    opts: [
+      { main: "아파트", sub: "안전하고 환금성 좋은 것", s: [3,1,1] },
+      { main: "소형 빌라 / 다가구", sub: "저렴하게 시작", s: [1,3,1] },
+      { main: "수익형 오피스텔 / 원룸", sub: "임대 수익 목적", s: [0,1,3] },
+      { main: "아직 모르겠다", sub: "공부하면서 정하겠다", s: [2,2,0] }
+    ]
+  },
+  {
+    text: "경매 투자에서 가장 두려운 것은?",
+    hint: "",
+    opts: [
+      { main: "권리분석 실수로 돈을 잃는 것", sub: "법적 리스크", s: [3,2,0] },
+      { main: "자금이 오래 묶이는 것", sub: "유동성 문제", s: [2,3,0] },
+      { main: "공실이 생겨서 월세가 안 들어오는 것", sub: "수익 공백", s: [0,0,3] },
+      { main: "시작 자체를 못 하는 것", sub: "실행력 부재", s: [1,2,1] }
+    ]
+  },
+  {
+    text: "경매 투자로 3년 후 목표는?",
+    hint: "",
+    opts: [
+      { main: "연 500만~1000만원 부수입", sub: "직장 다니면서 안정적 투잡", s: [3,0,0] },
+      { main: "낙찰 경험 3건 이상", sub: "실전 감각 쌓기", s: [0,3,0] },
+      { main: "월 임대 수익 50만~100만원 이상", sub: "현금흐름 구축", s: [0,0,3] },
+      { main: "자산 1억 이상 증식", sub: "시세차익 + 다양한 방법", s: [1,1,2] }
+    ]
+  }
+];
+
+const Types = [
+  {
+    name: "직장인 투자형", eng: "Salary Investor",
+    desc: "본업을 유지하면서 경매를 병행하는 타입입니다. 시간이 제한되어 있어 리스크가 낮고 환금성 좋은 물건에 집중해야 합니다. 아파트 위주의 안전한 물건에서 시작해 감각을 쌓는 것이 최적입니다.",
+    tags: ["아파트 위주", "낮은 리스크", "환금성 중시", "장기 접근"],
+    stratTitle: "아파트 1건 낙찰 → 시세차익 경험 → 점진적 확장",
+    stratBody: "권리관계가 단순한 아파트로 시작하세요. 한 달에 법원 1~2번, 꾸준히 가는 것이 빠른 성장의 비결입니다.",
+    caution: "바쁘다는 이유로 물건 분석을 대충 하다가 권리 실수가 나는 경우가 많습니다. 시간이 없을수록 물건 선택을 더 보수적으로 가세요."
+  },
+  {
+    name: "소액 입문형", eng: "Small Capital Starter",
+    desc: "적은 자본으로 경매를 시작해 경험을 빠르게 쌓는 타입입니다. 수익보다 경험이 목표이며, 소형 빌라나 다가구 소액 물건을 통해 빠르게 실전 감각을 만들어가는 방식입니다.",
+    tags: ["소액 진입", "빠른 실행", "경험 우선", "다건 낙찰"],
+    stratTitle: "소액 빌라 → 다건 경험 → 자본 축적 → 업그레이드",
+    stratBody: "낙찰가 5천~7천만원대 소형 물건부터 시작하세요. 낙찰 경험 3건을 먼저 쌓으면 그 뒤부터는 속도가 붙습니다.",
+    caution: "소액이라고 방심하면 안 됩니다. 빌라는 아파트보다 권리관계가 복잡한 경우가 많아 기본기를 먼저 탄탄히 쌓고 입찰하세요."
+  },
+  {
+    name: "현금흐름 수익형", eng: "Cash Flow Investor",
+    desc: "월세 수익을 통한 안정적인 현금흐름을 목표로 하는 타입입니다. 수익형 부동산에 집중하며, 공실 리스크 관리와 임대 수익률 계산이 핵심 역량입니다.",
+    tags: ["월세 수익", "현금흐름", "수익률 계산", "임대 관리"],
+    stratTitle: "수익률 좋은 소형 임대물건 → 공실 적은 지역 집중",
+    stratBody: "수요가 탄탄한 대학가, 역세권, 산업단지 인근 소형 임대 물건을 앞마당으로 잡으세요. 연 수익률 6~8% 이상 물건 기준으로 판단하세요.",
+    caution: "수익률 계산할 때 취득세·수리비·금융비용을 빠뜨리면 실제 수익이 절반으로 줄 수 있습니다. 관리 비용도 반드시 포함하세요."
+  }
+];
+
+let cur = 0, ans = new Array(7).fill(-1);
+const letters = ['A','B','C','D'];
+
+function render() {
+  const q = Qs[cur];
+  const pct = Math.round(cur / Qs.length * 100);
+  document.getElementById('pFill').style.width = pct + '%';
+  document.getElementById('pText').textContent = '질문 ' + (cur+1) + ' / ' + Qs.length;
+
+  let h = '<div class="q-num">Q' + (cur+1) + '</div>';
+  h += '<div class="q-text">' + q.text + '</div>';
+  if (q.hint) h += '<div class="q-hint">' + q.hint + '</div>';
+  h += '<div class="options">';
+  q.opts.forEach((o, i) => {
+    const sel = ans[cur] === i ? ' selected' : '';
+    h += '<button class="opt' + sel + '" onclick="pick(' + i + ')">';
+    h += '<div class="opt-letter">' + letters[i] + '</div>';
+    h += '<div class="opt-body"><div class="opt-main">' + o.main + '</div>';
+    if (o.sub) h += '<div class="opt-sub">' + o.sub + '</div>';
+    h += '</div></button>';
+  });
+  h += '</div>';
+  document.getElementById('qArea').innerHTML = h;
+
+  document.getElementById('btnPrev').disabled = cur === 0;
+  const nb = document.getElementById('btnNext');
+  nb.textContent = cur === Qs.length - 1 ? '결과 보기' : '다음';
+  nb.disabled = ans[cur] === -1;
+}
+
+function pick(i) {
+  ans[cur] = i;
+  render();
+}
+
+function next() {
+  if (ans[cur] === -1) return;
+  if (cur < Qs.length - 1) { cur++; render(); }
+  else showResult();
+}
+
+function prev() {
+  if (cur > 0) { cur--; render(); }
+}
+
+function showResult() {
+  const tot = [0,0,0];
+  ans.forEach((a,qi) => { if(a>=0) { const s=Qs[qi].opts[a].s; tot[0]+=s[0];tot[1]+=s[1];tot[2]+=s[2]; } });
+  const max = Math.max(...tot), ti = tot.indexOf(max);
+  const t = Types[ti], sum = tot[0]+tot[1]+tot[2];
+  const names = ['직장인형','소액형','수익형'];
+
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('resultCard').classList.remove('result-hidden');
+  window.scrollTo(0,0);
+
+  document.getElementById('rType').textContent = t.name;
+  document.getElementById('rEng').textContent = t.eng;
+  document.getElementById('rDesc').textContent = t.desc;
+  document.getElementById('rStratTitle').textContent = t.stratTitle;
+  document.getElementById('rStratBody').textContent = t.stratBody;
+  document.getElementById('rCaution').textContent = t.caution;
+  document.getElementById('rTags').innerHTML = t.tags.map(tg=>'<span class="tag">'+tg+'</span>').join('');
+
+  document.getElementById('rScores').innerHTML = tot.map((v,i) => {
+    const pct = sum > 0 ? Math.round(v/sum*100) : 0;
+    return '<div class="score-box'+(i===ti?' top':'')+'"><div class="score-name">'+names[i]+'</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:'+pct+'%"></div></div><div class="score-pct">'+pct+'%</div></div>';
+  }).join('');
+}
+
+function retake() {
+  cur = 0; ans = new Array(7).fill(-1);
+  document.getElementById('resultCard').classList.add('result-hidden');
+  document.getElementById('quizCard').style.display = 'block';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
